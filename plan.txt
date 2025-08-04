@@ -1,0 +1,77 @@
+__init__:
+inputs:
+    train_in: array of floats
+    train_out: array of floats
+    test_in: array of floats
+    train_out: array of floats
+    weight: float
+    bias: float
+
+forward_prop:
+inputs:
+    node_in
+    weight
+    bias
+output:
+    node_out
+
+mean_sq_error:
+inputs:
+    val
+    expected_val
+outputs:
+    error
+algorithm:
+return (val - expected_val)**2
+
+d_mean_sq_error:
+inputs:
+    val
+    expected_val
+outputs:
+    error
+algorithm:
+return 2*(val - expected_val)
+
+average_cost:
+inputs:
+    weight
+    bias
+    train_in
+    train_out
+outputs:
+    error
+algorithm:
+errors = []
+for i in range(len(train_in)):
+    z = sigmoid(forward_prop(train_in[i], weight, bias))
+    errors.append(find_cost(z, train_out[i]))
+return sum(errors) / len(errors)
+
+improve_net:
+inputs:
+    weight
+    bias
+    lr
+outputs:
+    new_weight
+    new_bias
+algorithm:
+adjust_w = gradient of cost function w.r.t weight * lr
+adjust_b = gradient of cost function w.r.t bias * lr
+return weight - adjust_w, bias - adjust_b
+
+b_prop:
+inputs:
+    weight
+    bias
+    expected_val
+    prev_val
+outputs:
+    weight_grad
+    bias_grad
+algorithm:
+z = (weight * prev_val) + bias
+val = sigmoid(z)
+weight_grad = d_mean_sq_error(val, expected_val) * d_sigmoid(z) * prev_val
+bias_grad = d_mean_sq_error(val, expected_val) * d_sigmoid(z) * 1  for demonstrative purposes
